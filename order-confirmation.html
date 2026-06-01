@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nachet Store - Confirmation de commande</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .confirmation-container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .success-icon {
+        font-size: 80px;
+        color: #4CAF50;
+        margin-bottom: 20px;
+      }
+
+      .order-number {
+        font-size: 24px;
+        font-weight: bold;
+        color: #1e1f29;
+        margin: 20px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+      }
+
+      .confirmation-message {
+        color: #666;
+        line-height: 1.6;
+        margin: 20px 0;
+      }
+
+      .action-buttons {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">Nachet Store</div>
+        <nav>
+          <a href="index.html">Accueil</a>
+          <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+          <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
+          <a href="panier.html" id="navCart">Panier (0)</a>
+          <a href="orders.html" id="navOrders" style="display: none;">Mes Commandes</a>
+          <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="confirmation-container">
+          <div class="success-icon">✓</div>
+          <h2>Commande confirmée !</h2>
+          <div class="order-number" id="orderNumber">Chargement...</div>
+          <p class="confirmation-message">
+            Merci pour votre commande ! Nous avons bien reçu votre demande.<br>
+            Vous recevrez un email de confirmation sous peu avec les détails de votre commande.
+          </p>
+          <div class="action-buttons">
+            <a href="index.html" class="btn">Continuer les achats</a>
+            <a href="#" id="viewOrderBtn" class="btn" style="display: none;">Voir ma commande</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+    </footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/cart-manager.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderNumber = urlParams.get('order');
+        const paymentStatus = urlParams.get('payment');
+        
+        if (orderNumber) {
+          document.getElementById('orderNumber').textContent = `N° de commande: ${orderNumber}`;
+          document.getElementById('viewOrderBtn').href = `#order-${orderNumber}`;
+          document.getElementById('viewOrderBtn').style.display = 'inline-block';
+          
+          // Show payment status
+          if (paymentStatus === 'paid') {
+            const message = document.querySelector('.confirmation-message');
+            message.innerHTML += '<br><br><strong style="color: #4CAF50;">✅ Paiement approuvé !</strong>';
+          } else if (paymentStatus === 'pending') {
+            const message = document.querySelector('.confirmation-message');
+            message.innerHTML += '<br><br><strong style="color: #ff9800;">⏳ Paiement en attente</strong>';
+          }
+        } else {
+          document.getElementById('orderNumber').textContent = 'Commande confirmée';
+        }
+      });
+    </script>
+  </body>
+</html>

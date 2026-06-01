@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Nachet Store - Panier</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Nachet Store</div>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+        <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
+        <a href="panier.html" id="navCart">Panier (0)</a>
+        <a href="orders.html" id="navOrders" style="display: none;">Mes Commandes</a>
+        <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Votre Panier</h2>
+
+      <div class="cart-page">
+        <div class="cart-main">
+          <div class="cart-items" id="cartItems"></div>
+          <div id="emptyCart" class="empty-cart-state" style="text-align: center; padding: 50px 20px; color: #666; display: none;">
+            <div style="font-size: 60px; margin-bottom: 20px; filter: grayscale(0.5);">🛒</div>
+            <h3 style="font-size: 20px; color: #1e1f29; margin-bottom: 10px; font-weight: 700;">Votre panier est vide</h3>
+            <p style="margin-bottom: 20px; font-size: 15px;">Il semble que vous n'avez pas encore ajouté d'articles à votre panier.</p>
+            <a href="index.html" class="btn btn-primary" style="margin: 0; display: inline-block;">Continuer vos achats</a>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <h3>Résumé de la commande</h3>
+          <div class="summary-line">
+            <span>Sous-total (0 article) :</span>
+            <span id="subtotal">0 TND</span>
+          </div>
+          <div class="summary-line">
+            <span>Frais de port :</span>
+            <span id="shipping">Gratuit</span>
+          </div>
+          <div class="summary-line total-line">
+            <span>Total :</span>
+            <span id="total-price">0 TND</span>
+          </div>
+
+          <button class="btn btn-primary-checkout" id="checkoutBtn" onclick="proceedToCheckout()">Passer à la
+            caisse</button>
+          <p class="return-link">
+            <a href="index.html">← Continuer mes achats</a>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+  </footer>
+  <script src="./js/api.js"></script>
+  <script src="./js/loading.js"></script>
+  <script src="./js/cart-manager.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      // Map product IDs to image paths
+      const productImages = {
+        "1": "./img/not14.jpg",
+        "2": "./img/iphone16pro.jpg",
+        "3": "./img/iphone16promax.jpg",
+        "4": "./img/iphone16.jpg",
+        "5": "./img/sultra25.jpg",
+        "6": "./img/Itel A50C.jpg",
+        "7": "./img/Samsung Galaxy A07.jpg",
+        "8": "./img/Honor X5b.jpg",
+        "9": "./img/Xiaomi Redmi A5.jpg"
+      };
+
+      const cartItemsContainer = document.getElementById("cartItems");
+      const emptyCartMessage = document.getElementById("emptyCart");
+      const cartLink = document.querySelector('nav a[href="panier.html"]');
+
+      // Function to update cart display
+      async function renderCart() {
+        if (!cartItemsContainer) return;
+
+        // Force refresh cart cache to get latest data
+        const cart = await cartManager.getCart(true) || [];
+
+        // Update cart count in header
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+        if (cartLink) {
+          cartLink.textContent = `Panier (${totalItems})`;
+        }
+
+        // Clear existing items
+        const existingItems = cartItemsContainer.querySelectorAll(".cart-item, .cart-hr");
+        existingItems.forEach(item => item.remove());
+
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        if (!cart || cart.length === 0) {
+          if (emptyCartMessage) {
+            emptyCartMessage.style.display = "block";
+          }
+          if (checkoutBtn) {
+            checkoutBtn.disabled = true;
+            checkoutBtn.style.opacity = '0.5';
+            checkoutBtn.style.cursor = 'not-allowed';
+          }
+          updateSummary(0, 0);
+          return;
+        }
+
+        if (emptyCartMessage) {
+          emptyCartMessage.style.display = "none";
+        }
+        if (checkoutBtn) {
+          checkoutBtn.disabled = false;
+          checkoutBtn.style.opacity = '1';
+          checkoutBtn.style.cursor = 'pointer';
+        }
+
+        // Render each cart item
+        cart.forEach((item, index) => {
+          if (!item) return;
+          const productId = item.product_id || item.id;
+          const itemPrice = parseFloat(item.price) || 0;
+          const itemQuantity = parseInt(item.quantity) || 1;
+          const itemTotal = itemPrice * itemQuantity;
+          const imagePath = item.image || productImages[productId] || "./img/placeholder.jpg";
+
+          const cartItemHTML = `
+              <div class="cart-item" data-id="${productId}">
+                <div class="item-img">
+                  <img src="${imagePath}" alt="${item.name}" />
+                </div>
+                <div class="item-details">
+                  <div class="item-info">
+                    <h3>${item.name}</h3>
+                    <p class="item-price">Prix unitaire: ${itemPrice.toFixed(2)} TND</p>
+                    <p class="item-stock">En stock</p>
+                  </div>
+                  <div class="item-controls">
+                    <div class="quantity-control">
+                      <label for="qty-${productId}">Quantité:</label>
+                      <input
+                        type="number"
+                        id="qty-${productId}"
+                        value="${item.quantity}"
+                        min="1"
+                        max="10"
+                        data-item-id="${productId}"
+                      />
+                    </div>
+                    <button class="btn btn-remove" data-item-id="${productId}">Supprimer</button>
+                  </div>
+                </div>
+                <div class="item-total" data-item-id="${productId}">${itemTotal.toFixed(2)} TND</div>
+              </div>
+              ${index < cart.length - 1 ? '<hr class="cart-hr" />' : ''}
+            `;
+
+          cartItemsContainer.insertAdjacentHTML("beforeend", cartItemHTML);
+        });
+
+        // Add event listeners for quantity changes
+        document.querySelectorAll('input[type="number"][data-item-id]').forEach(input => {
+          input.addEventListener("change", function () {
+            const itemId = this.getAttribute("data-item-id");
+            const newQuantity = parseInt(this.value) || 1;
+            updateQuantity(itemId, newQuantity);
+          });
+        });
+
+        // Add event listeners for remove buttons
+        document.querySelectorAll('.btn-remove[data-item-id]').forEach(button => {
+          button.addEventListener("click", function () {
+            const itemId = this.getAttribute("data-item-id");
+            removeItem(itemId);
+          });
+        });
+
+        // Calculate and update summary
+        const subtotal = cart.reduce((sum, item) => {
+          if (!item) return sum;
+          const price = parseFloat(item.price) || 0;
+          const quantity = parseInt(item.quantity) || 0;
+          return sum + (price * quantity);
+        }, 0);
+
+        const totalQuantity = cart.reduce((sum, item) => sum + (parseInt(item.quantity) || 0), 0);
+        updateSummary(totalQuantity, subtotal);
+      }
+
+      await PageLoader.run(cartItemsContainer, () => renderCart());
+
+      // Add event listener to checkout button (backup to onclick)
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.proceedToCheckout();
+        });
+      }
+
+      // Function to update item quantity
+      async function updateQuantity(itemId, newQuantity) {
+        await cartManager.updateQuantity(itemId, newQuantity);
+        await renderCart();
+      }
+
+      // Function to remove item from cart
+      async function removeItem(itemId) {
+        await cartManager.removeFromCart(itemId);
+        await renderCart();
+      }
+
+      // Function to update cart summary
+      function updateSummary(itemCount, subtotal) {
+        const subtotalElement = document.getElementById("subtotal");
+        const totalElement = document.getElementById("total-price");
+        const summaryLine = document.querySelector(".summary-line span:first-child");
+
+        if (subtotalElement) {
+          subtotalElement.textContent = `${subtotal.toFixed(2)} TND`;
+        }
+        if (totalElement) {
+          totalElement.textContent = `${subtotal.toFixed(2)} TND`;
+        }
+        if (summaryLine) {
+          summaryLine.textContent = `Sous-total (${itemCount} article${itemCount > 1 ? 's' : ''}) :`;
+        }
+      }
+
+      // Checkout functionality - Make it globally accessible
+      window.proceedToCheckout = async function () {
+        const cart = await cartManager.getCart();
+
+        if (cart.length === 0) {
+          alert('Votre panier est vide.');
+          return;
+        }
+
+        // Check if user is logged in
+        try {
+          const authCheck = await API.checkAuth();
+          if (!authCheck.logged_in) {
+            if (confirm('Vous devez être connecté pour passer commande. Voulez-vous vous connecter ?')) {
+              window.location.href = 'login.html?redirect=checkout';
+            }
+            return;
+          }
+        } catch (error) {
+          if (confirm('Vous devez être connecté pour passer commande. Voulez-vous vous connecter ?')) {
+            window.location.href = 'login.html?redirect=checkout';
+          }
+          return;
+        }
+
+        // Redirect to checkout/payment page
+        window.location.href = 'checkout.html';
+      };
+    });
+  </script>
+</body>
+
+</html>

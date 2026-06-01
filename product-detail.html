@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nachet Store - Détails du produit</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .product-detail-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .product-image {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .product-image {
+        position: relative;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+      }
+
+      .product-image:hover img {
+        transform: scale(1.05);
+      }
+
+      .image-zoom-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 10000;
+        cursor: zoom-out;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .image-zoom-overlay.active {
+        display: flex;
+      }
+
+      .image-zoom-overlay img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 10px;
+        transform: scale(1);
+      }
+
+      .product-info {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .product-info h1 {
+        font-size: 32px;
+        margin-bottom: 15px;
+        color: #1e1f29;
+      }
+
+      .product-price {
+        font-size: 36px;
+        font-weight: bold;
+        color: #ff6b6b;
+        margin: 20px 0;
+      }
+
+      .product-specs {
+        margin: 30px 0;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+      }
+
+      .product-specs h3 {
+        margin-bottom: 15px;
+        color: #1e1f29;
+      }
+
+      .spec-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .spec-item:last-child {
+        border-bottom: none;
+      }
+
+      .spec-label {
+        font-weight: bold;
+        color: #666;
+      }
+
+      .spec-value {
+        color: #1e1f29;
+      }
+
+      .product-actions {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+      }
+
+      .btn-large {
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+
+      .stock-status {
+        padding: 8px 15px;
+        border-radius: 20px;
+        display: inline-block;
+        font-weight: bold;
+        margin: 15px 0;
+      }
+
+      .in-stock {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .out-of-stock {
+        background: #f8d7da;
+        color: #721c24;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header role="banner">
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
+        <a href="index.html" class="logo" aria-label="Nachet Store - Retour à l'accueil">Nachet Store</a>
+        <nav role="navigation" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+          <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
+          <a href="panier.html" id="navCart">Panier (0)</a>
+          <a href="orders.html" id="navOrders" style="display: none;">Mes Commandes</a>
+          <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
+        </nav>
+      </header>
+
+      <main>
+        <div id="productLoading"></div>
+        <div class="product-detail-container" id="productDetail">
+          <div class="product-image">
+            <img id="productImage" src="" alt="Produit" loading="eager" width="600" height="600" onclick="zoomImage(this.src)">
+            <div id="imageZoomOverlay" class="image-zoom-overlay" onclick="closeZoom()">
+              <img id="zoomedImage" src="" alt="Image agrandie">
+            </div>
+          </div>
+          <div class="product-info">
+            <h1 id="productName">Chargement...</h1>
+            <div class="product-price" id="productPrice" aria-label="Prix: 0 dinars tunisiens">0 TND</div>
+            <div id="stockStatus" class="stock-status" role="status" aria-live="polite"></div>
+            <p id="productDescription"></p>
+            
+            <!-- Trust Signals -->
+            <div class="trust-signals" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+              <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                  <span style="font-size: 20px;">🔒</span>
+                  <span style="font-size: 12px;">Paiement sécurisé</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                  <span style="font-size: 20px;">🚚</span>
+                  <span style="font-size: 12px;">Livraison gratuite</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                  <span style="font-size: 20px;">↩️</span>
+                  <span style="font-size: 12px;">Retours sous 14 jours</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="product-specs">
+              <h3>Spécifications</h3>
+              <div id="productSpecs"></div>
+            </div>
+
+            <div class="product-actions">
+              <button 
+                class="btn btn-buy-now" 
+                id="buyNowBtn"
+                onclick="buyNow()"
+                aria-label="Acheter maintenant"
+              >
+                Acheter maintenant
+              </button>
+              <button 
+                class="btn btn-primary btn-large add-to-cart" 
+                id="addToCartBtn" 
+                onclick="addToCart()"
+                aria-label="Ajouter au panier"
+              >
+                Ajouter au panier
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+    </footer>
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script src="./js/api.js"></script>
+    <script src="./js/loading.js"></script>
+    <script src="./js/cart-manager.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script>
+      // Menu mobile
+      document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+        
+        if (menuToggle && nav) {
+          menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            const isExpanded = nav.classList.contains('active');
+            menuToggle.setAttribute('aria-expanded', isExpanded);
+            menuToggle.textContent = isExpanded ? '✕' : '☰';
+          });
+
+          document.addEventListener('click', function(e) {
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+              nav.classList.remove('active');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              menuToggle.textContent = '☰';
+            }
+          });
+        }
+      });
+    </script>
+    <script>
+      // Notification Toast
+      window.showToast = function(message, type = 'success') {
+        let container = document.getElementById('toastContainer');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toastContainer';
+          container.className = 'toast-container';
+          document.body.appendChild(container);
+        }
+        
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        
+        const icon = type === 'success' ? '✓' : '✕';
+        
+        toast.innerHTML = `
+          <span class="toast-icon">${icon}</span>
+          <div class="toast-message">${message}</div>
+          <button class="toast-close" aria-label="Fermer">✕</button>
+        `;
+        
+        const closeBtn = toast.querySelector('.toast-close');
+        closeBtn.addEventListener('click', () => {
+          toast.classList.add('hide');
+          setTimeout(() => toast.remove(), 400);
+        });
+        
+        container.appendChild(toast);
+        
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 400);
+          }
+        }, 4000);
+      };
+
+      let currentProduct = null;
+
+      document.addEventListener("DOMContentLoaded", async function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        if (!productId) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        await PageLoader.run(
+          document.getElementById("productLoading"),
+          () => loadProduct(productId)
+        );
+      });
+
+      async function loadProduct(id) {
+        try {
+          const response = await API.getProduct(id);
+          if (response.success && response.data) {
+            currentProduct = response.data;
+            displayProduct(currentProduct);
+          } else {
+            window.location.href = 'index.html';
+          }
+        } catch (error) {
+          console.error('Failed to load product:', error);
+          window.location.href = 'index.html';
+        }
+      }
+
+      function displayProduct(product) {
+        document.getElementById('productName').textContent = product.name;
+        document.getElementById('productPrice').textContent = product.price + ' TND';
+        document.getElementById('productImage').src = product.image;
+        document.getElementById('productImage').alt = product.name;
+        document.getElementById('productDescription').textContent = product.description || product.short_description || '';
+
+        // Stock status
+        const stockStatus = document.getElementById('stockStatus');
+        if (product.stock > 0) {
+          stockStatus.textContent = `En stock (${product.stock} disponibles)`;
+          stockStatus.className = 'stock-status in-stock';
+          document.getElementById('addToCartBtn').disabled = false;
+        } else {
+          stockStatus.textContent = 'Rupture de stock';
+          stockStatus.className = 'stock-status out-of-stock';
+          document.getElementById('addToCartBtn').disabled = true;
+        }
+
+        // Specifications
+        const specsContainer = document.getElementById('productSpecs');
+        const specs = [
+          { label: 'Écran', value: product.screen },
+          { label: 'RAM', value: product.ram },
+          { label: 'Stockage', value: product.storage },
+          { label: 'Caméra', value: product.camera },
+          { label: 'Caméra avant', value: product.front_camera },
+          { label: 'Batterie', value: product.battery },
+          { label: 'Processeur', value: product.processor },
+          { label: 'Système d\'exploitation', value: product.operating_system },
+          { label: 'Couleur', value: product.color },
+          { label: 'Marque', value: product.brand }
+        ];
+
+        specsContainer.innerHTML = specs
+          .filter(spec => spec.value)
+          .map(spec => `
+            <div class="spec-item">
+              <span class="spec-label">${spec.label}:</span>
+              <span class="spec-value">${spec.value}</span>
+            </div>
+          `).join('');
+
+        // Set add to cart button data
+        const addBtn = document.getElementById('addToCartBtn');
+        addBtn.setAttribute('data-id', product.id);
+        addBtn.setAttribute('data-name', product.name);
+        addBtn.setAttribute('data-price', product.price);
+      }
+
+      function zoomImage(src) {
+        const overlay = document.getElementById('imageZoomOverlay');
+        const zoomedImg = document.getElementById('zoomedImage');
+        zoomedImg.src = src;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeZoom() {
+        const overlay = document.getElementById('imageZoomOverlay');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      // Close zoom on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeZoom();
+        }
+      });
+
+      async function addToCart() {
+        if (!currentProduct) return;
+
+        const addBtn = document.getElementById('addToCartBtn');
+        if (addBtn) {
+          addBtn.disabled = true;
+          addBtn.textContent = 'Ajout en cours...';
+        }
+
+        try {
+          const result = await cartManager.addToCart(
+            currentProduct.id,
+            currentProduct.name,
+            currentProduct.price,
+            1,
+            currentProduct.image
+          );
+          
+          window.showToast(result.message, 'success');
+
+          // Update navigation cart count dynamically
+          const cartLink = document.getElementById('navCart');
+          if (cartLink) {
+            try {
+              const count = await cartManager.getCartCount();
+              cartLink.textContent = `Panier (${count})`;
+            } catch (error) {
+              const cart = JSON.parse(localStorage.getItem("cart")) || [];
+              const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+              cartLink.textContent = `Panier (${totalItems})`;
+            }
+          }
+        } catch (error) {
+          window.showToast('Erreur lors de l\'ajout au panier.', 'error');
+        } finally {
+          if (addBtn) {
+            addBtn.disabled = false;
+            addBtn.textContent = 'Ajouter au panier';
+          }
+        }
+      }
+
+      async function buyNow() {
+        if (!currentProduct) return;
+
+        const buyBtn = document.getElementById('buyNowBtn');
+        if (buyBtn) {
+          buyBtn.disabled = true;
+          buyBtn.textContent = 'Achat en cours...';
+        }
+
+        try {
+          // Direct add without toast to avoid UI noise, then redirect to checkout
+          await cartManager.addToCart(
+            currentProduct.id,
+            currentProduct.name,
+            currentProduct.price,
+            1,
+            currentProduct.image
+          );
+          window.location.href = 'checkout.html';
+        } catch (error) {
+          alert('Erreur lors de l\'achat.');
+          if (buyBtn) {
+            buyBtn.disabled = false;
+            buyBtn.textContent = 'Acheter maintenant';
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
+

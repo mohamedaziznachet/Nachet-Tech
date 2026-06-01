@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Nachet Store - Inscription</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Nachet Store</div>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+                <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
+                <a href="panier.html" id="navCart">Panier (0)</a>
+                <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
+            </nav>
+        </header>
+        <main>
+            <h2>Inscription client</h2>
+            <p class="auth-hint" style="max-width: 520px; margin: 0 auto 20px; padding: 12px 16px; background: #f0f4ff; border-radius: 8px; font-size: 14px; color: #444; text-align: center;">
+              <strong>Administrateur ?</strong> Pas d'inscription ici.
+              <a href="login.html">Connectez-vous</a> avec votre compte admin.
+            </p>
+
+            <div class="login-card">
+                <form id="signupForm">
+                    <div class="row">
+                        <div class="form-group half">
+                            <label for="firstname">Prénom</label>
+                            <input type="text" id="firstname" name="firstname" placeholder="Votre prénom" required />
+                        </div>
+                        <div class="form-group half">
+                            <label for="lastname">Nom</label>
+                            <input type="text" id="lastname" name="lastname" placeholder="Votre nom" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse Email</label>
+                        <input type="email" id="email" name="email" placeholder="exemple@domaine.com" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Votre numéro de téléphone" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Adresse</label>
+                        <input type="text" id="address" name="address" placeholder="Votre adresse" />
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group half">
+                            <label for="city">Ville</label>
+                            <input type="text" id="city" name="city" placeholder="Votre ville" />
+                        </div>
+                        <div class="form-group half">
+                            <label for="postal_code">Code Postal</label>
+                            <input type="text" id="postal_code" name="postal_code" placeholder="Code postal" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" placeholder="8 caractères minimum"
+                            required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirmez votre mot de passe" required />
+                    </div>
+
+                    <div id="errorMessage" style="
+                display: none;
+                color: #d93025;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                font-size: 14px;
+              "></div>
+
+                    <button type="submit" class="btn">S'inscrire</button>
+                </form>
+
+                <div class="form-links">
+                    <p>
+                        Déjà un compte ?
+                        <a href="login.html">Connectez-vous</a>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+    </footer>
+    <script src="./js/api.js"></script>
+    <script src="./js/cart-manager.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/signup.js"></script>
+</body>
+
+</html>

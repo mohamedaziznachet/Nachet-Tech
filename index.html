@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nachet Store - Votre boutique en ligne pour les smartphones et appareils électroniques" />
+    <title>Nachet Store - Boutique</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .product-details {
+        text-align: left;
+        margin: 15px 0;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      .product-details p {
+        margin: 5px 0;
+        color: #555;
+      }
+      .product-details strong {
+        color: #1e1f29;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <div class="container">
+      <!-- En-tête -->
+      <header role="banner">
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
+        <a href="index.html" class="logo" aria-label="Nachet Store - Retour à l'accueil">Nachet Store</a>
+        <div class="search-container">
+          <input 
+            type="search" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Rechercher un produit..."
+            aria-label="Rechercher un produit"
+            autocomplete="off"
+          />
+          <button type="button" class="search-button" aria-label="Rechercher">
+            🔍
+          </button>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Résultats de recherche"></div>
+        </div>
+        <nav role="navigation" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+          <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
+          <a href="panier.html" id="navCart">Panier (0)</a>
+          <a href="orders.html" id="navOrders" style="display: none;">Mes Commandes</a>
+          <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
+        </nav>
+      </header>
+
+      <!-- Principal -->
+<!-- Categories Section -->
+<section class="categories-section" aria-label="Catégories du site">
+  <h2 class="section-title">Catégories</h2>
+  <div class="categories-grid">
+    <a href="#" class="category-card" data-category="Smartphone">
+      <img src="img/category-smartphone.png" alt="Smartphones" />
+      <span>Smartphones</span>
+    </a>
+    <a href="#" class="category-card" data-category="Tablette">
+      <img src="img/category-tablette.png" alt="Tablettes" />
+      <span>Tablettes</span>
+    </a>
+    <a href="#" class="category-card" data-category="Accessoires">
+      <img src="img/category-accessoires.png" alt="Accessoires" />
+      <span>Accessoires</span>
+    </a>
+  </div>
+</section>
+
+        <main id="main-content" class="main-layout">
+          <aside class="filters-left" id="filtersPanel" aria-label="Filtres">
+            <div class="filters-left-header">
+              <h2>Filtres</h2>
+              <button type="button" id="clearFiltersBtn" class="btn-clear-filters">Effacer</button>
+            </div>
+            <input type="search" id="filterSearch" placeholder="Rechercher..." class="filter-input" aria-label="Rechercher">
+            <details class="filter-group" open>
+              <summary>Catégories</summary>
+              <div class="filter-options">
+                <label class="filter-checkbox-label"><input type="checkbox" name="category" value="Smartphone"> Smartphone</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="category" value="Tablette"> Tablette</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="category" value="Accessoires"> Accessoires</label>
+              </div>
+            </details>
+            <details class="filter-group" open>
+              <summary>Marques</summary>
+              <div class="filter-options">
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Apple"> Apple</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Samsung"> Samsung</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Realme"> Realme</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Xiaomi"> Xiaomi</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Honor"> Honor</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="brand" value="Itel"> Itel</label>
+              </div>
+            </details>
+            <details class="filter-group" open>
+              <summary>Prix</summary>
+              <input type="range" id="priceSlider" min="0" max="5000" step="50" value="5000" class="filter-range-slider">
+              <div class="price-slider-value"><span id="priceSliderVal">5000</span> TND max</div>
+              <div class="price-range-inputs">
+                <input type="number" id="priceMin" placeholder="Min" min="0" class="filter-price-input" aria-label="Prix min">
+                <span>–</span>
+                <input type="number" id="priceMax" placeholder="Max" min="0" class="filter-price-input" aria-label="Prix max">
+              </div>
+            </details>
+            <details class="filter-group">
+              <summary>RAM</summary>
+              <div class="filter-options">
+                <label class="filter-checkbox-label"><input type="checkbox" name="ram" value="4 GB"> 4 GB</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="ram" value="6 GB"> 6 GB</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="ram" value="8 GB"> 8 GB</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="ram" value="12 GB"> 12 GB</label>
+              </div>
+            </details>
+            <details class="filter-group">
+              <summary>Stockage</summary>
+              <div class="filter-options">
+                <label class="filter-checkbox-label"><input type="checkbox" name="storage" value="64 GB"> 64 GB</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="storage" value="128 GB"> 128 GB</label>
+                <label class="filter-checkbox-label"><input type="checkbox" name="storage" value="256 GB"> 256 GB</label>
+              </div>
+            </details>
+            <label class="filter-checkbox-label filter-stock-label">
+              <input type="checkbox" id="filterStock"> En stock uniquement
+            </label>
+          </aside>
+
+          <div class="products-container">
+            <div class="products-header">
+              <div class="products-header-title">
+                <h1>Nos Derniers Produits</h1>
+                <p id="productsCount" class="products-count" aria-live="polite"></p>
+              </div>
+              <div class="products-sorting">
+                <label for="sortProducts">Trier :</label>
+                <select id="sortProducts" class="sort-select">
+                  <option value="latest">Nouveautés</option>
+                  <option value="price-asc">Prix ↑</option>
+                  <option value="price-desc">Prix ↓</option>
+                  <option value="name-asc">Nom A-Z</option>
+                </select>
+              </div>
+            </div>
+            <div id="activeFiltersTags" class="active-filters-tags"></div>
+            <div class="products-grid" id="productsGrid" role="list" aria-label="Liste des produits"></div>
+          </div>
+        </main>
+    </div>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À propos</h3>
+          <p>Nachet Store est votre destination pour les smartphones et appareils électroniques de qualité.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Liens utiles</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            <li><a href="orders.html">Mes Commandes</a></li>
+            <li><a href="login.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="#shipping">Livraison</a></li>
+            <li><a href="#returns">Retours</a></li>
+            <li><a href="#privacy">Confidentialité</a></li>
+            <li><a href="#terms">Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:mohamedaziznachet@gmail.com">mohamedaziznachet@gmail.com</a></p>
+          <p>Téléphone: <a href="tel:+21620928667">+216 20 928 667</a></p>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🔒</span>
+              <span>Paiement sécurisé</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🚚</span>
+              <span>Livraison rapide</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">↩️</span>
+              <span>Retours faciles</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 13px; margin-bottom: 15px;">Recevez nos offres exclusives</p>
+          <form id="newsletterForm" style="display: flex; gap: 5px;">
+            <input 
+              type="email" 
+              placeholder="Votre email" 
+              required
+              style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;"
+              aria-label="Adresse email pour la newsletter"
+            >
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+              style="padding: 10px 20px; margin: 0;"
+            >
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+      </div>
+    </footer>
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <script src="./js/api.js"></script>
+    <script src="./js/loading.js"></script>
+    <script src="./js/cart-manager.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/search.js"></script>
+    <script>
+      // Recherche et menu mobile
+      document.addEventListener('DOMContentLoaded', function() {
+        // Menu mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.querySelector('nav');
+        
+        if (menuToggle && nav) {
+          menuToggle.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            const isExpanded = nav.classList.contains('active');
+            menuToggle.setAttribute('aria-expanded', isExpanded);
+            menuToggle.textContent = isExpanded ? '✕' : '☰';
+          });
+
+          // Fermer le menu si clic à l'extérieur
+          document.addEventListener('click', function(e) {
+            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+              nav.classList.remove('active');
+              menuToggle.setAttribute('aria-expanded', 'false');
+              menuToggle.textContent = '☰';
+            }
+          });
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchButton = document.querySelector('.search-button');
+        let searchTimeout;
+
+        function performSearch() {
+          const query = searchInput.value.trim();
+          if (query.length < 2) {
+            searchResults.classList.remove('active');
+            return;
+          }
+
+          const results = searchManager.search(query);
+          searchManager.displayResults(results, searchResults);
+          searchResults.classList.add('active');
+        }
+
+        searchInput.addEventListener('input', function() {
+          clearTimeout(searchTimeout);
+          searchTimeout = setTimeout(performSearch, 300);
+        });
+
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+          } else if (e.key === 'Escape') {
+            searchResults.classList.remove('active');
+            searchInput.blur();
+          }
+        });
+
+        searchButton.addEventListener('click', performSearch);
+
+        // Fermer la recherche si clic extérieur
+        document.addEventListener('click', function(e) {
+          if (!searchInput.contains(e.target) && !searchResults.contains(e.target) && !searchButton.contains(e.target)) {
+            searchResults.classList.remove('active');
+          }
+        });
+      });
+    </script>
+    <script>
+      // Notification Toast
+      window.showToast = function(message, type = 'success') {
+        let container = document.getElementById('toastContainer');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toastContainer';
+          container.className = 'toast-container';
+          document.body.appendChild(container);
+        }
+        
+        const toast = document.createElement('div');
+        toast.className = `toast-notification ${type}`;
+        
+        const icon = type === 'success' ? '✓' : '✕';
+        
+        toast.innerHTML = `
+          <span class="toast-icon">${icon}</span>
+          <div class="toast-message">${message}</div>
+          <button class="toast-close" aria-label="Fermer">✕</button>
+        `;
+        
+        // Fermeture au clic
+        const closeBtn = toast.querySelector('.toast-close');
+        closeBtn.addEventListener('click', () => {
+          toast.classList.add('hide');
+          setTimeout(() => toast.remove(), 400);
+        });
+        
+        container.appendChild(toast);
+        
+        // Auto fermeture après 4s
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 400);
+          }
+        }, 4000);
+      };
+
+      // Chargement produits et filtres
+      document.addEventListener("DOMContentLoaded", async function () {
+        const productsGrid = document.getElementById("productsGrid");
+        const productsCount = document.getElementById("productsCount");
+        if (!productsGrid) return;
+
+        let allProducts = [];
+        let filterDebounceTimer = null;
+
+        const filterSearch = document.getElementById('filterSearch');
+        const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+        const sortProducts = document.getElementById('sortProducts');
+        const priceSlider = document.getElementById('priceSlider');
+        const priceSliderVal = document.getElementById('priceSliderVal');
+        const priceMin = document.getElementById('priceMin');
+        const priceMax = document.getElementById('priceMax');
+        const filterStock = document.getElementById('filterStock');
+        const activeFiltersTags = document.getElementById('activeFiltersTags');
+
+        const getCheckedValues = (name) => {
+          return Array.from(document.querySelectorAll(`#filtersPanel input[name="${name}"]:checked`)).map(el => el.value);
+        };
+
+        function bindFilters() {
+          const filterInputs = [filterSearch, priceMin, priceMax, filterStock, sortProducts];
+          filterInputs.forEach(input => {
+            if (input) {
+              input.addEventListener('input', scheduleApplyFilters);
+              input.addEventListener('change', scheduleApplyFilters);
+            }
+          });
+          document.querySelectorAll('#filtersPanel input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', scheduleApplyFilters);
+          });
+          if (priceSlider) {
+            priceSlider.addEventListener('input', function() {
+              priceSliderVal.textContent = this.value;
+              priceMax.value = this.value;
+              scheduleApplyFilters();
+            });
+          }
+          if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener('click', function() {
+              if (filterSearch) filterSearch.value = '';
+              if (priceMin) priceMin.value = '';
+              if (priceMax) priceMax.value = '';
+              if (priceSlider) {
+                priceSlider.value = 5000;
+                priceSliderVal.textContent = '5000';
+              }
+              if (filterStock) filterStock.checked = false;
+              if (sortProducts) sortProducts.value = 'latest';
+              document.querySelectorAll('#filtersPanel input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+              });
+              applyFilters();
+            });
+          }
+        }
+
+        try {
+          await PageLoader.run(productsGrid, async () => {
+            const response = await API.getProducts();
+            allProducts = response && response.data ? response.data : Array.isArray(response) ? response : [];
+            if (allProducts.length === 0) {
+              productsGrid.innerHTML = '<div class="products-empty">Aucun produit disponible.</div>';
+              return;
+            }
+            applyFilters();
+            bindFilters();
+          });
+        } catch (error) {
+          console.error("Failed to load products:", error);
+          productsGrid.innerHTML = '<div class="products-error"><p>Erreur de chargement.</p><button type="button" class="btn btn-primary" onclick="location.reload()">Réessayer</button></div>';
+        }
+
+        function scheduleApplyFilters() {
+          clearTimeout(filterDebounceTimer);
+          filterDebounceTimer = setTimeout(applyFilters, 150);
+        }
+
+        function applyFilters() {
+          let filtered = [...allProducts];
+          
+          // 1. Par recherche
+          const query = filterSearch ? filterSearch.value.toLowerCase().trim() : '';
+          if (query) {
+            filtered = filtered.filter(p => 
+              p.name.toLowerCase().includes(query) ||
+              (p.brand && p.brand.toLowerCase().includes(query)) ||
+              (p.description && p.description.toLowerCase().includes(query)) ||
+              (p.ram && p.ram.toLowerCase().includes(query)) ||
+              (p.storage && p.storage.toLowerCase().includes(query)) ||
+              (p.category_name && p.category_name.toLowerCase().includes(query))
+            );
+          }
+          
+          // 2. Par catégorie
+          const selectedCategories = getCheckedValues('category');
+          if (selectedCategories.length > 0) {
+            filtered = filtered.filter(p => selectedCategories.includes(p.category_name));
+          }
+          
+          // 3. Par marque
+          const selectedBrands = getCheckedValues('brand');
+          if (selectedBrands.length > 0) {
+            filtered = filtered.filter(p => selectedBrands.includes(p.brand));
+          }
+          
+          // 4. Par prix
+          const minP = parseFloat(priceMin.value) || 0;
+          const maxP = parseFloat(priceMax.value) || parseFloat(priceSlider.value) || Infinity;
+          filtered = filtered.filter(p => p.price >= minP && p.price <= maxP);
+          
+          // Synchro slider prix
+          if (priceMax && priceSlider && document.activeElement === priceMax) {
+            const val = parseFloat(priceMax.value);
+            if (!isNaN(val) && val >= 0 && val <= 5000) {
+              priceSlider.value = val;
+              priceSliderVal.textContent = val;
+            }
+          }
+          
+          // 5. Par RAM
+          const selectedRam = getCheckedValues('ram');
+          if (selectedRam.length > 0) {
+            filtered = filtered.filter(p => selectedRam.includes(p.ram));
+          }
+          
+          // 6. Par stockage
+          const selectedStorage = getCheckedValues('storage');
+          if (selectedStorage.length > 0) {
+            filtered = filtered.filter(p => selectedStorage.includes(p.storage));
+          }
+          
+          // 7. Par stock
+          if (filterStock && filterStock.checked) {
+            filtered = filtered.filter(p => p.stock > 0);
+          }
+          
+          // 8. Tri
+          const sortVal = sortProducts ? sortProducts.value : 'latest';
+          if (sortVal === 'price-asc') {
+            filtered.sort((a, b) => a.price - b.price);
+          } else if (sortVal === 'price-desc') {
+            filtered.sort((a, b) => b.price - a.price);
+          } else if (sortVal === 'name-asc') {
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
+          } else {
+            // Latest - default order descending by id
+            filtered.sort((a, b) => b.id - a.id);
+          }
+          
+          // Affichage des produits
+          renderProducts(filtered);
+          
+          // Affichage des tags de filtres
+          renderFilterTags();
+        }
+
+        function renderProducts(products) {
+          productsGrid.innerHTML = "";
+          
+          const activeProducts = products.filter(p => p.status === 'active');
+
+          if (productsCount) {
+            const label = activeProducts.length <= 1 ? 'produit' : 'produits';
+            productsCount.textContent = activeProducts.length
+              ? `${activeProducts.length} ${label} affiché${activeProducts.length > 1 ? 's' : ''}`
+              : '';
+          }
+
+          if (activeProducts.length === 0) {
+            productsGrid.innerHTML = '<div class="products-empty">Aucun produit ne correspond à vos filtres.</div>';
+            return;
+          }
+
+          activeProducts.forEach((product) => {
+            const productCard = document.createElement("div");
+            productCard.className = "card";
+
+            // Remise
+            const discount = product.old_price && product.old_price > product.price 
+              ? Math.round(((product.old_price - product.price) / product.old_price) * 100)
+              : null;
+            
+            // Note
+            const rating = product.rating || (4.0 + Math.random() * 0.9);
+            const ratingCount = product.reviews_count || Math.floor(Math.random() * 100) + 10;
+            
+            productCard.innerHTML = `
+              ${discount ? `<span class="discount-badge">-${discount}%</span>` : ''}
+              <img 
+                src="${product.image || './img/placeholder.jpg'}" 
+                alt="${product.name} - ${product.brand || ''} - ${product.price} TND" 
+                loading="lazy"
+                width="250"
+                height="180"
+              />
+              <div class="card-body" data-price-value="${product.price}">
+                <h3>${product.name}</h3>
+                <div class="rating" aria-label="Note: ${rating.toFixed(1)} sur 5 étoiles">
+                  <span class="rating-stars">${'★'.repeat(Math.floor(rating))}${'☆'.repeat(5 - Math.floor(rating))}</span>
+                  <span class="rating-count">(${ratingCount})</span>
+                </div>
+                <div class="price-container">
+                  ${product.old_price && product.old_price > product.price 
+                    ? `<span class="price-old">${product.old_price} TND</span>` 
+                    : ''}
+                  <span class="price" aria-label="Prix: ${product.price} dinars tunisiens">${product.price} TND</span>
+                </div>
+                <div style="margin-top: auto; padding-top: 15px;">
+                  <button
+                    class="btn btn-primary add-to-cart"
+                    data-id="${product.id}"
+                    data-name="${product.name}"
+                    data-price="${product.price}"
+                    data-image="${product.image || './img/placeholder.jpg'}"
+                    aria-label="Ajouter ${product.name} au panier"
+                    style="width: 100%; margin: 0 0 8px 0;"
+                  >
+                    Ajouter au panier
+                  </button>
+                  <a 
+                    href="product-detail.html?id=${product.id}" 
+                    class="btn btn-secondary" 
+                    aria-label="Voir les détails de ${product.name}"
+                    style="width: 100%; margin: 0; text-align: center; display: block;"
+                  >
+                    Voir détails
+                  </a>
+                </div>
+              </div>
+            `;
+            
+            // Effet fade-in image
+            const img = productCard.querySelector('img');
+            if (img) {
+              img.addEventListener('load', function() {
+                this.classList.add('loaded');
+              });
+            }
+
+            productsGrid.appendChild(productCard);
+          });
+
+          // Actions panier
+          attachAddToCartHandlers();
+        }
+
+        // Attach event handlers for add to cart buttons
+        function attachAddToCartHandlers() {
+          const addToCartButtons = document.querySelectorAll(".add-to-cart");
+          const cartLink = document.getElementById('navCart');
+
+          addToCartButtons.forEach((button) => {
+            button.addEventListener("click", async (e) => {
+              e.stopPropagation();
+              const buttonEl = e.currentTarget;
+              const id = buttonEl.getAttribute("data-id");
+              const name = buttonEl.getAttribute("data-name");
+              const price = parseFloat(buttonEl.getAttribute("data-price"));
+              const image = buttonEl.getAttribute("data-image");
+
+              buttonEl.disabled = true;
+              buttonEl.textContent = "Ajout en cours...";
+
+              try {
+                const result = await cartManager.addToCart(id, name, price, 1, image);
+                
+                // Toast de succès
+                window.showToast(result.message, 'success');
+                
+                // MàJ compteur panier
+                try {
+                  const count = await cartManager.getCartCount();
+                  if (cartLink) {
+                    cartLink.textContent = `Panier (${count})`;
+                  }
+                } catch (error) {
+                  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                  if (cartLink) {
+                    cartLink.textContent = `Panier (${totalItems})`;
+                  }
+                }
+              } catch (error) {
+                console.error('Failed to add to cart:', error);
+                window.showToast("Erreur lors de l'ajout au panier.", 'error');
+              } finally {
+                buttonEl.disabled = false;
+                buttonEl.textContent = "Ajouter au panier";
+              }
+            });
+          });
+        }
+
+        // Render filter tags
+        function renderFilterTags() {
+          if (!activeFiltersTags) return;
+          activeFiltersTags.innerHTML = '';
+          
+          // Search query tag
+          if (filterSearch && filterSearch.value.trim()) {
+            createTag(`Recherche: "${filterSearch.value.trim()}"`, () => {
+              filterSearch.value = '';
+              applyFilters();
+            });
+          }
+          
+          // Category tags
+          document.querySelectorAll('input[name="category"]:checked').forEach(cb => {
+            createTag(`Catégorie: ${cb.value}`, () => {
+              cb.checked = false;
+              applyFilters();
+            });
+          });
+          
+          // Brand tags
+          document.querySelectorAll('input[name="brand"]:checked').forEach(cb => {
+            createTag(`Marque: ${cb.value}`, () => {
+              cb.checked = false;
+              applyFilters();
+            });
+          });
+          
+          // Price range tags
+          const minP = parseFloat(priceMin.value) || 0;
+          const maxP = parseFloat(priceMax.value) || parseFloat(priceSlider.value) || 5000;
+          if (minP > 0 || maxP < 5000) {
+            createTag(`Prix: ${minP} - ${maxP} TND`, () => {
+              priceMin.value = '';
+              priceMax.value = '';
+              if (priceSlider) {
+                priceSlider.value = 5000;
+                priceSliderVal.textContent = '5000';
+              }
+              applyFilters();
+            });
+          }
+          
+          // RAM tags
+          document.querySelectorAll('input[name="ram"]:checked').forEach(cb => {
+            createTag(`RAM: ${cb.value}`, () => {
+              cb.checked = false;
+              applyFilters();
+            });
+          });
+          
+          // Storage tags
+          document.querySelectorAll('input[name="storage"]:checked').forEach(cb => {
+            createTag(`Stockage: ${cb.value}`, () => {
+              cb.checked = false;
+              applyFilters();
+            });
+          });
+          
+          // Stock tag
+          if (filterStock && filterStock.checked) {
+            createTag('En stock uniquement', () => {
+              filterStock.checked = false;
+              applyFilters();
+            });
+          }
+        }
+
+        function createTag(text, onRemove) {
+          const tag = document.createElement('div');
+          tag.className = 'filter-tag';
+          tag.innerHTML = `
+            <span>${text}</span>
+            <button class="filter-tag-remove" aria-label="Supprimer le filtre">✕</button>
+          `;
+          tag.querySelector('.filter-tag-remove').addEventListener('click', onRemove);
+          activeFiltersTags.appendChild(tag);
+        }
+        // Clic catégories cartes
+        document.querySelectorAll('.category-card').forEach(card => {
+          card.addEventListener('click', function(e) {
+            e.preventDefault();
+            const category = this.getAttribute('data-category');
+            // Case à cocher correspondante
+            const checkbox = document.querySelector(`input[name="category"][value="${category}"]`);
+            if (checkbox) {
+              const wasChecked = checkbox.checked;
+              // Uncheck other category checkboxes
+              document.querySelectorAll('input[name="category"]').forEach(cb => cb.checked = false);
+              // Toggle check state
+              checkbox.checked = !wasChecked;
+              applyFilters();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
