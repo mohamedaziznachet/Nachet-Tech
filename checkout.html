@@ -120,9 +120,10 @@
   </head>
   <body>
     <div class="container">
-      <header>
-        <div class="logo">Nachet Store</div>
-        <nav>
+      <header role="banner">
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
+        <a href="index.html" class="logo" aria-label="Nachet Store - Retour à l'accueil">Nachet Store</a>
+        <nav role="navigation" aria-label="Navigation principale">
           <a href="index.html">Accueil</a>
           <a href="login.html" id="navLogin" class="nav-guest">Login</a>
           <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
@@ -411,10 +412,74 @@
         </div>
       </main>
     </div>
-
-    <footer>
-      <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+    
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À propos</h3>
+          <p>Nachet Store est votre destination pour les smartphones et appareils électroniques de qualité.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Liens utiles</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            <li><a href="orders.html">Mes Commandes</a></li>
+            <li><a href="login.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="#shipping">Livraison</a></li>
+            <li><a href="#returns">Retours</a></li>
+            <li><a href="#privacy">Confidentialité</a></li>
+            <li><a href="#terms">Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:mohamedaziznachet@gmail.com">mohamedaziznachet@gmail.com</a></p>
+          <p>Téléphone: <a href="tel:+21620928667">+216 20 928 667</a></p>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🔒</span>
+              <span>Paiement sécurisé</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🚚</span>
+              <span>Livraison rapide</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">↩️</span>
+              <span>Retours faciles</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 13px; margin-bottom: 15px;">Recevez nos offres exclusives</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input 
+              type="email" 
+              placeholder="Votre email" 
+              required
+              aria-label="Adresse email pour la newsletter"
+            >
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+            >
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+      </div>
     </footer>
+    <div class="toast-container" id="toastContainer"></div>
 
     <script src="./js/api.js"></script>
     <script src="./js/loading.js"></script>

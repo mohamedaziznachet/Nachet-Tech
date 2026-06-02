@@ -200,18 +200,16 @@
         <div class="footer-section">
           <h3>Newsletter</h3>
           <p style="font-size: 13px; margin-bottom: 15px;">Recevez nos offres exclusives</p>
-          <form id="newsletterForm" style="display: flex; gap: 5px;">
+          <form id="newsletterForm" class="newsletter-form">
             <input 
               type="email" 
               placeholder="Votre email" 
               required
-              style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;"
               aria-label="Adresse email pour la newsletter"
             >
             <button 
               type="submit" 
               class="btn btn-primary"
-              style="padding: 10px 20px; margin: 0;"
             >
               S'abonner
             </button>
@@ -230,30 +228,8 @@
     <script src="./js/navigation.js"></script>
     <script src="./js/search.js"></script>
     <script>
-      // Recherche et menu mobile
+      // Recherche
       document.addEventListener('DOMContentLoaded', function() {
-        // Menu mobile
-        const menuToggle = document.getElementById('menuToggle');
-        const nav = document.querySelector('nav');
-        
-        if (menuToggle && nav) {
-          menuToggle.addEventListener('click', function() {
-            nav.classList.toggle('active');
-            const isExpanded = nav.classList.contains('active');
-            menuToggle.setAttribute('aria-expanded', isExpanded);
-            menuToggle.textContent = isExpanded ? '✕' : '☰';
-          });
-
-          // Fermer le menu si clic à l'extérieur
-          document.addEventListener('click', function(e) {
-            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
-              nav.classList.remove('active');
-              menuToggle.setAttribute('aria-expanded', 'false');
-              menuToggle.textContent = '☰';
-            }
-          });
-        }
-
         const searchInput = document.getElementById('searchInput');
         const searchResults = document.getElementById('searchResults');
         const searchButton = document.querySelector('.search-button');

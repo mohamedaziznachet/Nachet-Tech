@@ -465,7 +465,7 @@ footer {
   padding: 40px 20px 20px;
   background-color: #1e1f29;
   color: #fff;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 14px;
 }
 
@@ -2029,3 +2029,41 @@ textarea.error:focus {
 .category-card:hover span {
   color: #ff6b6b;
 }
+
+/* Newsletter Section */
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+}
+
+.newsletter-form input:focus {
+  border-color: #ff6b6b;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+}
+
+.newsletter-form button {
+  padding: 10px 20px;
+  margin: 0 !important;
+}
+
+@media (max-width: 480px) {
+  .newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .newsletter-form button {
+    width: 100%;
+  }
+}
+

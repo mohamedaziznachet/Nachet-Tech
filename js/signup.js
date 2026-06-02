@@ -59,8 +59,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const result = await API.register(userData);
 
             if (result && result.success) {
-                alert("Inscription réussie ! Vous allez être redirigé vers la page de connexion.");
-                window.location.href = "login.html";
+                if (window.showToast) {
+                    window.showToast("Inscription réussie ! Redirection vers la page de connexion...", "success");
+                } else {
+                    alert("Inscription réussie ! Redirection...");
+                }
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 2000);
             } else {
                 showError(result.message || "Erreur lors de l'inscription");
             }

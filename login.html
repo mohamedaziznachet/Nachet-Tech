@@ -2,19 +2,21 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>Tech Store - Connexion</title>
+    <title>Nachet Store - Connexion</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <div class="container">
-      <header>
-        <div class="logo">Tech Store</div>
-        <nav>
+      <header role="banner">
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" id="menuToggle">☰</button>
+        <a href="index.html" class="logo" aria-label="Nachet Store - Retour à l'accueil">Nachet Store</a>
+        <nav role="navigation" aria-label="Navigation principale">
           <a href="index.html">Accueil</a>
-          <a href="login.html" id="navLogin">Login</a>
-          <a href="singup.html">Sign Up</a>
+          <a href="login.html" id="navLogin" class="nav-guest">Login</a>
+          <a href="signup.html" id="navSignup" class="nav-guest">Sign Up</a>
           <a href="panier.html" id="navCart">Panier (0)</a>
-          <a href="admin.html">Admin</a>
+          <a href="orders.html" id="navOrders" style="display: none;">Mes Commandes</a>
+          <a href="admin.html" id="navAdmin" class="nav-admin-only" hidden>Admin</a>
         </nav>
       </header>
       <main>
@@ -44,7 +46,16 @@
               />
             </div>
 
-            <div id="errorMessage" style="display: none; color: #d93025; margin-top: 10px; margin-bottom: 10px; font-size: 14px;"></div>
+            <div
+              id="errorMessage"
+              style="
+                display: none;
+                color: #d93025;
+                margin-top: 10px;
+                margin-bottom: 10px;
+                font-size: 14px;
+              "
+            ></div>
 
             <button type="submit" class="btn">Se connecter</button>
           </form>
@@ -53,22 +64,83 @@
             <a href="#">Mot de passe oublié ?</a>
             <p>
               Pas encore de compte ?
-              <a href="singup.html">Inscrivez-vous</a>
+              <a href="signup.html" id="signupFormLink">Inscrivez-vous</a>
             </p>
           </div>
         </div>
       </main>
     </div>
-
-    <footer>
-      <p>
-        &copy; 2025 Tech Store Med Khalil Maroueni Hibatuallah mansouri Mohamed
-        Aziz Nachet Montassar baarchia . Tous droits réservés.
-      </p>
+    
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À propos</h3>
+          <p>Nachet Store est votre destination pour les smartphones et appareils électroniques de qualité.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Liens utiles</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            <li><a href="orders.html">Mes Commandes</a></li>
+            <li><a href="login.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="#shipping">Livraison</a></li>
+            <li><a href="#returns">Retours</a></li>
+            <li><a href="#privacy">Confidentialité</a></li>
+            <li><a href="#terms">Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:mohamedaziznachet@gmail.com">mohamedaziznachet@gmail.com</a></p>
+          <p>Téléphone: <a href="tel:+21620928667">+216 20 928 667</a></p>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🔒</span>
+              <span>Paiement sécurisé</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🚚</span>
+              <span>Livraison rapide</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">↩️</span>
+              <span>Retours faciles</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 13px; margin-bottom: 15px;">Recevez nos offres exclusives</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input 
+              type="email" 
+              placeholder="Votre email" 
+              required
+              aria-label="Adresse email pour la newsletter"
+            >
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+            >
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+      </div>
     </footer>
+    <div class="toast-container" id="toastContainer"></div>
     <script src="./js/api.js"></script>
     <script src="./js/cart-manager.js"></script>
     <script src="./js/navigation.js"></script>
-    <script src="./js/js2.js"></script>
+    <script src="./js/login.js"></script>
   </body>
 </html>

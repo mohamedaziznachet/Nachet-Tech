@@ -219,8 +219,71 @@
       </main>
     </div>
 
-    <footer>
-      <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+    <footer role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>À propos</h3>
+          <p>Nachet Store est votre destination pour les smartphones et appareils électroniques de qualité.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Liens utiles</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="panier.html">Panier</a></li>
+            <li><a href="orders.html">Mes Commandes</a></li>
+            <li><a href="login.html">Connexion</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="#shipping">Livraison</a></li>
+            <li><a href="#returns">Retours</a></li>
+            <li><a href="#privacy">Confidentialité</a></li>
+            <li><a href="#terms">Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:mohamedaziznachet@gmail.com">mohamedaziznachet@gmail.com</a></p>
+          <p>Téléphone: <a href="tel:+21620928667">+216 20 928 667</a></p>
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🔒</span>
+              <span>Paiement sécurisé</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">🚚</span>
+              <span>Livraison rapide</span>
+            </div>
+            <div class="trust-badge">
+              <span class="trust-badge-icon">↩️</span>
+              <span>Retours faciles</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Newsletter</h3>
+          <p style="font-size: 13px; margin-bottom: 15px;">Recevez nos offres exclusives</p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input 
+              type="email" 
+              placeholder="Votre email" 
+              required
+              aria-label="Adresse email pour la newsletter"
+            >
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+            >
+              S'abonner
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nachet Store — Projet créé par Mohamed Aziz Nachet</p>
+      </div>
     </footer>
     <div class="toast-container" id="toastContainer"></div>
     
@@ -229,67 +292,6 @@
     <script src="./js/cart-manager.js"></script>
     <script src="./js/navigation.js"></script>
     <script>
-      // Menu mobile
-      document.addEventListener('DOMContentLoaded', function() {
-        const menuToggle = document.getElementById('menuToggle');
-        const nav = document.querySelector('nav');
-        
-        if (menuToggle && nav) {
-          menuToggle.addEventListener('click', function() {
-            nav.classList.toggle('active');
-            const isExpanded = nav.classList.contains('active');
-            menuToggle.setAttribute('aria-expanded', isExpanded);
-            menuToggle.textContent = isExpanded ? '✕' : '☰';
-          });
-
-          document.addEventListener('click', function(e) {
-            if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
-              nav.classList.remove('active');
-              menuToggle.setAttribute('aria-expanded', 'false');
-              menuToggle.textContent = '☰';
-            }
-          });
-        }
-      });
-    </script>
-    <script>
-      // Notification Toast
-      window.showToast = function(message, type = 'success') {
-        let container = document.getElementById('toastContainer');
-        if (!container) {
-          container = document.createElement('div');
-          container.id = 'toastContainer';
-          container.className = 'toast-container';
-          document.body.appendChild(container);
-        }
-        
-        const toast = document.createElement('div');
-        toast.className = `toast-notification ${type}`;
-        
-        const icon = type === 'success' ? '✓' : '✕';
-        
-        toast.innerHTML = `
-          <span class="toast-icon">${icon}</span>
-          <div class="toast-message">${message}</div>
-          <button class="toast-close" aria-label="Fermer">✕</button>
-        `;
-        
-        const closeBtn = toast.querySelector('.toast-close');
-        closeBtn.addEventListener('click', () => {
-          toast.classList.add('hide');
-          setTimeout(() => toast.remove(), 400);
-        });
-        
-        container.appendChild(toast);
-        
-        setTimeout(() => {
-          if (toast.parentNode) {
-            toast.classList.add('hide');
-            setTimeout(() => toast.remove(), 400);
-          }
-        }, 4000);
-      };
-
       let currentProduct = null;
 
       document.addEventListener("DOMContentLoaded", async function() {
